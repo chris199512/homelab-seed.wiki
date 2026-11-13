@@ -80,7 +80,7 @@ homelab-seed.
 | --- | --- |
 | `/etc/homelab-seed/runtime.env` | Versionen, Ports, Netzwerk – genutzt von `homelab-seed-update` |
 | `/etc/homelab-seed/semaphore.env` | Semaphore-Umgebung inkl. Passwörtern (nur root) |
-| `/etc/homelab-seed/dns.env`, `cloudflare.ini` | DNS-Zugangsdaten für Zertifikatsverlängerungen (nur root) |
+| `/etc/homelab-seed/dns-credentials.ini`, `dns.env` | DNS-Zugangsdaten für Zertifikatsverlängerungen (nur root) |
 | `/etc/homelab-seed/release` | homelab-seed-Version und Build-Datum |
 | `/var/lib/homelab-seed/steps/` | erledigte Einrichtungsschritte |
 | `/etc/nginx/conf.d/` | nginx-Server-Blöcke |

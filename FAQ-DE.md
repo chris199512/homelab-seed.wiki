@@ -46,8 +46,9 @@ Ja: `SEMAPHORE_ENABLED="false"` (und `DOCKER_ENABLED="false"`, wenn du keine
 Container brauchst). Siehe [Konfigurationsbeispiele](Konfigurationsbeispiele#nur-ein-gehärteter-aktueller-pi).
 
 **Welche DNS-Anbieter werden für Let's Encrypt unterstützt?**
-Cloudflare und mittwald. Ein Anbieter ist ein kleines Skript – Beiträge sind
-willkommen.
+Jedes certbot-DNS-Plugin (Cloudflare, DigitalOcean, OVH, Linode, RFC 2136, Google, …)
+und zusätzlich mittwald, das eingebaut ist. Siehe
+[Konfigurationsbeispiele](Konfigurationsbeispiele#lets-encrypt-mit-jedem-anderen-dns-anbieter).
 
 **Wie bekomme ich Updates von homelab-seed?**
 Repository (oder das neueste Release) holen und ein neues Image bauen. In

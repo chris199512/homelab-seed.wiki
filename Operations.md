@@ -80,7 +80,7 @@ down. Do not edit `semaphore.conf` – it is managed by homelab-seed.
 | --- | --- |
 | `/etc/homelab-seed/runtime.env` | versions, ports, network – used by `homelab-seed-update` |
 | `/etc/homelab-seed/semaphore.env` | Semaphore environment incl. passwords (root only) |
-| `/etc/homelab-seed/dns.env`, `cloudflare.ini` | DNS credentials for certificate renewals (root only) |
+| `/etc/homelab-seed/dns-credentials.ini`, `dns.env` | DNS credentials for certificate renewals (root only) |
 | `/etc/homelab-seed/release` | homelab-seed version and build date |
 | `/var/lib/homelab-seed/steps/` | completed setup steps |
 | `/etc/nginx/conf.d/` | nginx server blocks |

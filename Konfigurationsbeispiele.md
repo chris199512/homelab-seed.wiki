@@ -78,7 +78,7 @@ SEMAPHORE_FQDN="semaphore.example.com"
 TLS_MODE="letsencrypt-dns"
 ACME_EMAIL="du@example.com"
 ACME_DNS_PROVIDER="cloudflare"
-CLOUDFLARE_API_TOKEN="…"
+ACME_DNS_API_TOKEN="…"
 # beim Testen, um Limits zu vermeiden:
 ACME_STAGING="true"
 ```
@@ -94,11 +94,38 @@ SEMAPHORE_FQDN="semaphore.example.com"
 TLS_MODE="letsencrypt-dns"
 ACME_EMAIL="du@example.com"
 ACME_DNS_PROVIDER="mittwald"
-MITTWALD_API_TOKEN="…"
-MITTWALD_DOMAIN="example.com"
+ACME_DNS_API_TOKEN="…"
 ```
 
 Lege vorher im mStudio eine DNS-Zone `_acme-challenge.semaphore.example.com` an.
+Die Domain wird automatisch aus deinem mittwald-Konto ermittelt.
+
+## Let's Encrypt mit jedem anderen DNS-Anbieter
+
+Jedes [certbot-DNS-Plugin](https://eff-certbot.readthedocs.io/en/stable/using.html#dns-plugins)
+funktioniert – das Paket `python3-certbot-dns-<anbieter>` wird automatisch
+installiert. Anbieter, die mehr als einen Token brauchen, bekommen eine
+Zugangsdatei im Format des Plugins, zum Beispiel OVH:
+
+```bash
+PROXY_ENABLED="true"
+SEMAPHORE_FQDN="semaphore.example.com"
+TLS_MODE="letsencrypt-dns"
+ACME_EMAIL="du@example.com"
+ACME_DNS_PROVIDER="ovh"
+ACME_DNS_CREDENTIALS_FILE="./secrets/ovh.ini"
+```
+
+```ini
+# secrets/ovh.ini
+dns_ovh_endpoint = ovh-eu
+dns_ovh_application_key = …
+dns_ovh_application_secret = …
+dns_ovh_consumer_key = …
+```
+
+Für `cloudflare`, `digitalocean`, `dnsimple`, `linode` und `mittwald` reicht
+`ACME_DNS_API_TOKEN`.
 
 ## Let's Encrypt für einen Pi, der aus dem Internet erreichbar ist
 
@@ -148,6 +175,29 @@ nacheinander.
 Alle Namen (Projekt, Repository, Keys, Inventory, Umgebung) sind
 konfigurierbar. Vorhandene Playbooks, die Ressourcen über ihren Namen suchen,
 funktionieren also weiter.
+
+## Jeder Wert nur einmal
+
+Einstellungen können frühere wiederverwenden, und die Secrets-Datei für
+Semaphore kann Einstellungen mit `${NAME}` einsetzen – ein Passwort oder Token
+steht so nur an einer Stelle:
+
+```bash
+# config.env
+ADMIN_PASSWORD="…"
+BOOTSTRAP_BECOME_PASSWORD="$ADMIN_PASSWORD"
+```
+
+```
+# secrets/semaphore.env
+MITTWALD_TOKEN=${ACME_DNS_API_TOKEN}
+LINUX_ROOT_PASSWORD=${ADMIN_PASSWORD}
+CLOUD_VM_SSH_PUBLIC_KEY=${ADMIN_SSH_KEYS}
+```
+
+`${ADMIN_SSH_KEYS}` steht für alle Keys aus `ADMIN_AUTHORIZED_KEYS_FILE`,
+getrennt durch `;`. Die Verweise werden beim Bauen des Images aufgelöst; ein
+falsch geschriebener Name fällt bei der Prüfung auf.
 
 ## Zusätzliche Pakete und eigene Skripte
 
